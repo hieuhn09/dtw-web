@@ -13,9 +13,6 @@ export default function ContactPage() {
   return (
     <div className="container" style={{ paddingTop: 32, paddingBottom: 72, maxWidth: 920 }}>
       <header style={{ textAlign: "center", padding: "24px 0 0" }}>
-        <div className="kicker" style={{ marginBottom: 10 }}>
-          {t("Contact", "Liên hệ", "Kontak")}
-        </div>
         <h1
           className="serif"
           style={{
@@ -28,11 +25,7 @@ export default function ContactPage() {
             margin: "0 auto 40px",
           }}
         >
-          {t(
-            "We'd like to hear from you",
-            "Chúng tôi muốn nghe từ bạn",
-            "Kami ingin mendengar dari Anda"
-          )}
+          {t("Contact", "Liên hệ", "Kontak")}
         </h1>
       </header>
 
@@ -112,7 +105,7 @@ export default function ContactPage() {
         </div>
       </a>
 
-      {/* Publisher · Response time */}
+      {/* Publisher */}
       <div
         style={{
           marginTop: 36,
@@ -148,27 +141,6 @@ export default function ContactPage() {
               "Bugis Cube · Singapore 188735",
               "Bugis Cube · Singapore 188735",
               "Bugis Cube · Singapura 188735"
-            )}
-          </div>
-        </div>
-        <div>
-          <div
-            className="upper"
-            style={{
-              fontSize: 10,
-              fontWeight: 600,
-              letterSpacing: ".14em",
-              color: "var(--muted)",
-              marginBottom: 8,
-            }}
-          >
-            {t("Response time", "Thời gian phản hồi", "Waktu respons")}
-          </div>
-          <div style={{ fontSize: 14, lineHeight: 1.6, color: "var(--ink-2)" }}>
-            {t(
-              "We aim to reply to every message within one business day. Sensitive tips are read first.",
-              "Chúng tôi cố gắng trả lời mọi tin nhắn trong một ngày làm việc. Tin nhạy cảm được đọc trước.",
-              "Kami berupaya membalas tiap pesan dalam satu hari kerja. Tip sensitif dibaca lebih dulu."
             )}
           </div>
         </div>

@@ -37,9 +37,9 @@ export default function LegalPage() {
       title: t("Privacy Policy", "Chính sách quyền riêng tư", "Kebijakan Privasi"),
       kicker: updated,
       intro: t(
-        "We built Opentechwire to be read, not to be mined. This policy explains, in plain language, what we collect, why, and the control you keep over it. If anything here is unclear, write to info@asiapresscentre.com and a person, not a bot, will answer.",
-        "Chúng tôi xây Opentechwire để được đọc, không phải để khai thác dữ liệu. Chính sách này giải thích bằng ngôn ngữ rõ ràng: chúng tôi thu thập gì, vì sao, và quyền kiểm soát bạn giữ. Nếu có gì chưa rõ, hãy viết tới info@asiapresscentre.com, một con người, không phải bot, sẽ trả lời.",
-        "Kami membangun Opentechwire untuk dibaca, bukan untuk ditambang. Kebijakan ini menjelaskan dengan bahasa sederhana: apa yang kami kumpulkan, mengapa, dan kendali yang Anda pegang. Jika ada yang kurang jelas, tulis ke info@asiapresscentre.com, manusia, bukan bot, yang akan menjawab."
+        "We built Opentechwire to be read, not to be mined. This policy explains, in plain language, what we collect, why, and the control you keep over it. If anything here is unclear, write to info@asiapresscentre.com.",
+        "Chúng tôi xây Opentechwire để được đọc, không phải để khai thác dữ liệu. Chính sách này giải thích bằng ngôn ngữ rõ ràng: chúng tôi thu thập gì, vì sao, và quyền kiểm soát bạn giữ. Nếu có gì chưa rõ, hãy viết tới info@asiapresscentre.com.",
+        "Kami membangun Opentechwire untuk dibaca, bukan untuk ditambang. Kebijakan ini menjelaskan dengan bahasa sederhana: apa yang kami kumpulkan, mengapa, dan kendali yang Anda pegang. Jika ada yang kurang jelas, tulis ke info@asiapresscentre.com."
       ),
       body: [
         [
@@ -69,9 +69,9 @@ export default function LegalPage() {
         [
           t("Your rights", "Quyền của bạn", "Hak Anda"),
           t(
-            "You can export everything we hold on you, correct it, or delete your account outright, from your account settings, with no email required and no retention tricks. Deletion is permanent and processed within 30 days.",
-            "Bạn có thể xuất toàn bộ dữ liệu chúng tôi giữ về bạn, sửa, hoặc xoá hẳn tài khoản, ngay trong phần cài đặt, không cần email, không chiêu giữ chân. Việc xoá là vĩnh viễn và xử lý trong vòng 30 ngày.",
-            "Anda dapat mengekspor semua data Anda, memperbaikinya, atau menghapus akun sepenuhnya, dari pengaturan akun, tanpa perlu email dan tanpa trik retensi. Penghapusan bersifat permanen dan diproses dalam 30 hari."
+            "You can export everything we hold on you, correct it, or delete your account outright, from your account settings, with no email required and no retention tricks. Deletion is permanent. Requests are handled within the period set by the applicable data protection law.",
+            "Bạn có thể xuất toàn bộ dữ liệu chúng tôi giữ về bạn, sửa, hoặc xoá hẳn tài khoản, ngay trong phần cài đặt, không cần email, không chiêu giữ chân. Việc xoá là vĩnh viễn. Yêu cầu được xử lý trong thời hạn do luật bảo vệ dữ liệu hiện hành quy định.",
+            "Anda dapat mengekspor semua data Anda, memperbaikinya, atau menghapus akun sepenuhnya, dari pengaturan akun, tanpa perlu email dan tanpa trik retensi. Penghapusan bersifat permanen. Permintaan ditangani dalam jangka waktu yang ditetapkan hukum perlindungan data yang berlaku."
           ),
         ],
         [
@@ -218,17 +218,17 @@ export default function LegalPage() {
         [
           t("Making a request", "Gửi yêu cầu", "Mengajukan permintaan"),
           t(
-            "Email info@asiapresscentre.com or use the export and deletion tools in your account. We respond within 30 days, usually far sooner, and we never charge for a reasonable request. We will verify your identity first, to protect you.",
-            "Gửi email tới info@asiapresscentre.com hoặc dùng công cụ xuất và xoá trong tài khoản. Chúng tôi phản hồi trong 30 ngày, thường nhanh hơn nhiều, và không bao giờ tính phí cho yêu cầu hợp lý. Chúng tôi sẽ xác minh danh tính trước, để bảo vệ bạn.",
-            "Email info@asiapresscentre.com atau gunakan alat ekspor dan penghapusan di akun Anda. Kami merespons dalam 30 hari, biasanya jauh lebih cepat, dan tak pernah memungut biaya untuk permintaan yang wajar. Kami akan memverifikasi identitas Anda dulu, demi melindungi Anda."
+            "Email info@asiapresscentre.com or use the export and deletion tools in your account. Requests are handled within the period set by the applicable data protection law. A reasonable request carries no charge, and identity is verified before any data is released.",
+            "Gửi email tới info@asiapresscentre.com hoặc dùng công cụ xuất và xoá trong tài khoản. Yêu cầu được xử lý trong thời hạn do luật bảo vệ dữ liệu hiện hành quy định. Yêu cầu hợp lý không mất phí, và danh tính được xác minh trước khi dữ liệu được cung cấp.",
+            "Email info@asiapresscentre.com atau gunakan alat ekspor dan penghapusan di akun Anda. Permintaan ditangani dalam jangka waktu yang ditetapkan hukum perlindungan data yang berlaku. Permintaan yang wajar tidak dikenai biaya, dan identitas diverifikasi sebelum data diserahkan."
           ),
         ],
         [
           t("Complaints", "Khiếu nại", "Keluhan"),
           t(
-            "If you believe we have mishandled your data, tell us first and we will try to put it right. You also have the right to complain to your local supervisory authority, the relevant DPA in the EU or the PDPC in Singapore.",
-            "Nếu bạn tin chúng tôi đã xử lý sai dữ liệu của bạn, hãy báo chúng tôi trước và chúng tôi sẽ cố khắc phục. Bạn cũng có quyền khiếu nại với cơ quan giám sát địa phương, DPA liên quan ở EU hoặc PDPC ở Singapore.",
-            "Jika Anda yakin kami salah menangani data Anda, beri tahu kami dulu dan kami akan berupaya memperbaikinya. Anda juga berhak mengadu ke otoritas pengawas setempat, DPA terkait di UE atau PDPC di Singapura."
+            "If you believe we have mishandled your data, write to the address under Making a request. You also have the right to complain to your local supervisory authority, the relevant DPA in the EU or the PDPC in Singapore.",
+            "Nếu bạn tin chúng tôi đã xử lý sai dữ liệu của bạn, hãy viết tới địa chỉ ở mục Gửi yêu cầu. Bạn cũng có quyền khiếu nại với cơ quan giám sát địa phương, DPA liên quan ở EU hoặc PDPC ở Singapore.",
+            "Jika Anda yakin kami salah menangani data Anda, tulis ke alamat di bagian Mengajukan permintaan. Anda juga berhak mengadu ke otoritas pengawas setempat, DPA terkait di UE atau PDPC di Singapura."
           ),
         ],
         [
