@@ -36,8 +36,7 @@ const BIZ_INFO: ReadonlyArray<readonly [k: string, v: string]> = [
     "Registered office",
     "Asia Press Centre Group (APCG)\nBugis Cube\nSingapore 188735",
   ],
-  ["Press inquiries", "media@opentechwire.com"],
-  ["Partnerships", "partnership@opentechwire.com"],
+  ["Press, advertising & partnerships", "info@asiapresscentre.com"],
 ];
 
 // Same pattern as apps/web/src/lib/account-actions.ts:136 — kept local since

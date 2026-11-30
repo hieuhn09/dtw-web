@@ -112,8 +112,7 @@ const BUREAUS: ReadonlyArray<{ city: string; role: string; tz: string; chief: st
 
 const BIZ_INFO: ReadonlyArray<readonly [k: string, v: string]> = [
   ["Registered office", "Asia Press Centre Group (APCG)\nBugis Cube\nSingapore 188735"],
-  ["Press inquiries", "media@opentechwire.com"],
-  ["Partnerships", "partnership@opentechwire.com\nopentechwire.com"],
+  ["Press, advertising & partnerships", "info@asiapresscentre.com"],
 ];
 
 // Fixed light values for text on the navy --banner surface (banner is navy
