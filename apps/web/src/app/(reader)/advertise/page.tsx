@@ -7,7 +7,7 @@ import { GridBackdrop, Reveal } from "@/components/effects";
 import { Icon, type IconName } from "@/components/icons";
 import { useT } from "@/lib/i18n";
 
-const EMAIL = "advertising@opentechwire.com";
+const EMAIL = "info@asiapresscentre.com";
 const MAILTO = `mailto:${EMAIL}?subject=OTW%20media%20inquiry`;
 
 // Markets are proper nouns — not localized.
@@ -697,9 +697,9 @@ export default function AdvertisePage() {
             </h2>
             <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: "rgba(232, 237, 247, .70)", maxWidth: 480 }}>
               {t(
-                "Tell us who you want to reach and your budget. We'll send the media kit, the full rate card, and a recommended plan, usually within two business days.",
-                "Cho chúng tôi biết bạn muốn tiếp cận ai và ngân sách. Chúng tôi sẽ gửi media kit, bảng giá đầy đủ và đề xuất kế hoạch, thường trong hai ngày làm việc.",
-                "Beri tahu kami siapa yang ingin Anda jangkau dan anggaran Anda. Kami akan mengirim media kit, kartu tarif lengkap, dan rencana rekomendasi, biasanya dalam dua hari kerja."
+                "Tell us who you want to reach and your budget.",
+                "Cho chúng tôi biết bạn muốn tiếp cận ai và ngân sách.",
+                "Beri tahu kami siapa yang ingin Anda jangkau dan anggaran Anda."
               )}
             </p>
           </div>

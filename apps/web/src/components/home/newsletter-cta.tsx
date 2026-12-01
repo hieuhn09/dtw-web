@@ -118,9 +118,9 @@ export function NewsletterCta() {
             }}
           >
             {t(
-              "AM Brief, PM Brief, AI Weekly, Asia Funding, Dev Digest, Products & Deals. Unsubscribe with one click. We will never sell or share your email.",
-              "AM Brief, PM Brief, AI Weekly, Asia Funding, Dev Digest, Products & Deals. Hủy chỉ bằng một cú nhấp. Không bán hay chia sẻ email của bạn.",
-              "AM Brief, PM Brief, AI Weekly, Asia Funding, Dev Digest, Products & Deals. Berhenti dengan satu klik. Kami tak akan menjual atau membagikan email Anda."
+              "AM Brief, PM Brief, AI Weekly, Asia Funding, Dev Digest, Products & Deals. Unsubscribe with one click. Your address is used only to send the newsletters you choose. See the Privacy Policy.",
+              "AM Brief, PM Brief, AI Weekly, Asia Funding, Dev Digest, Products & Deals. Hủy chỉ bằng một cú nhấp. Địa chỉ của bạn chỉ dùng để gửi các bản tin bạn chọn. Xem Chính sách quyền riêng tư.",
+              "AM Brief, PM Brief, AI Weekly, Asia Funding, Dev Digest, Products & Deals. Berhenti dengan satu klik. Alamat Anda hanya dipakai untuk mengirim newsletter yang Anda pilih. Lihat Kebijakan Privasi."
             )}
           </p>
         </div>

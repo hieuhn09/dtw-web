@@ -7,7 +7,7 @@ import { GridBackdrop } from "@/components/effects";
 import { Icon, type IconName } from "@/components/icons";
 import { useT } from "@/lib/i18n";
 
-const EMAIL = "partnership@opentechwire.com";
+const EMAIL = "info@asiapresscentre.com";
 const MAILTO = `mailto:${EMAIL}?subject=OTW%20Studio%20inquiry`;
 
 export default function StudioPage() {
@@ -332,9 +332,9 @@ export default function StudioPage() {
           </h2>
           <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: "var(--ink-2)", maxWidth: 460 }}>
             {t(
-              "Tell us who you're trying to reach and what you want them to understand. We'll come back with a shape, a timeline, and a quote, usually within two business days.",
-              "Cho chúng tôi biết bạn muốn tiếp cận ai và muốn họ hiểu điều gì. Chúng tôi sẽ phản hồi với một hướng triển khai, lịch trình và báo giá, thường trong hai ngày làm việc.",
-              "Beri tahu kami siapa yang ingin Anda jangkau dan apa yang ingin mereka pahami. Kami akan kembali dengan konsep, jadwal, dan penawaran, biasanya dalam dua hari kerja."
+              "Tell us who you're trying to reach and what you want them to understand.",
+              "Cho chúng tôi biết bạn muốn tiếp cận ai và muốn họ hiểu điều gì.",
+              "Beri tahu kami siapa yang ingin Anda jangkau dan apa yang ingin mereka pahami."
             )}
           </p>
         </div>

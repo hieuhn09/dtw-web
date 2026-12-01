@@ -7,7 +7,7 @@ import { GridBackdrop } from "@/components/effects";
 import { Icon, type IconName } from "@/components/icons";
 import { useT } from "@/lib/i18n";
 
-const PRESS_EMAIL = "media@opentechwire.com";
+const PRESS_EMAIL = "info@asiapresscentre.com";
 
 export default function PressPage() {
   const t = useT();
@@ -100,9 +100,9 @@ export default function PressPage() {
             }}
           >
             {t(
-              "For interviews, story tips, or permission to cite our reporting, write to one address. It reaches an editor, not a queue. We read every message and reply quickly.",
-              "Để phỏng vấn, gửi mật báo hay xin phép trích dẫn nội dung của chúng tôi, hãy viết tới một địa chỉ duy nhất. Thư đến tay biên tập viên, không phải hàng chờ. Chúng tôi đọc mọi thư và phản hồi nhanh.",
-              "Untuk wawancara, tip berita, atau izin mengutip liputan kami, tulis ke satu alamat. Langsung ke editor, bukan antrean. Kami membaca setiap pesan dan membalas cepat."
+              "For interviews, story tips, or permission to cite our reporting, write to one address.",
+              "Để phỏng vấn, gửi mật báo hay xin phép trích dẫn nội dung của chúng tôi, hãy viết tới một địa chỉ duy nhất.",
+              "Untuk wawancara, tip berita, atau izin mengutip liputan kami, tulis ke satu alamat."
             )}
           </p>
           <a
@@ -175,7 +175,7 @@ export default function PressPage() {
         ))}
       </div>
 
-      {/* What helps us + response time */}
+      {/* What to include + address */}
       <div
         style={{
           padding: "28px 32px",
@@ -197,11 +197,7 @@ export default function PressPage() {
               marginBottom: 10,
             }}
           >
-            {t(
-              "To help us respond faster",
-              "Để chúng tôi phản hồi nhanh hơn",
-              "Agar kami merespons lebih cepat"
-            )}
+            {t("What to include", "Nên ghi kèm", "Yang perlu dicantumkan")}
           </div>
           <ul
             style={{
@@ -246,16 +242,9 @@ export default function PressPage() {
               marginBottom: 10,
             }}
           >
-            {t("Response time", "Thời gian phản hồi", "Waktu respons")}
+            {t("Write to", "Gửi tới", "Kirim ke")}
           </div>
-          <div style={{ fontSize: 14, lineHeight: 1.6, color: "var(--ink-2)" }}>
-            {t(
-              "We aim to reply to press within one business day. Confidential tips are read first, by an editor.",
-              "Chúng tôi cố gắng trả lời báo chí trong một ngày làm việc. Mật báo bảo mật được một biên tập viên đọc trước.",
-              "Kami berupaya membalas pers dalam satu hari kerja. Tip rahasia dibaca lebih dulu oleh editor."
-            )}
-          </div>
-          <div style={{ marginTop: 16 }}>
+          <div>
             <a
               href={`mailto:${PRESS_EMAIL}`}
               className="linkish mono"

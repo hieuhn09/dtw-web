@@ -63,7 +63,7 @@ export function Footer() {
     ["LinkedIn", "linkedin", "https://www.linkedin.com/company/opentechwire/"],
     ["Facebook", "facebook", "https://www.facebook.com/apcgopentechwire/"],
     ["Instagram", "instagram"],
-    ["Email", "mail", "mailto:info@opentechwire.com"],
+    ["Email", "mail", "mailto:info@asiapresscentre.com"],
     ["RSS", "rss", "/rss.xml"],
   ];
 
