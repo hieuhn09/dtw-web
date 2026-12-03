@@ -8,6 +8,7 @@ import { BylineWired } from "@/components/byline-wired";
 import { SectionHeader } from "./section-header";
 import type { ArticleView } from "@/lib/article-view";
 import { localizedPillarLabel, useLang, useT } from "@/lib/i18n";
+import { heroFocalProps } from "@/lib/focal";
 
 export interface DeepDiveProps {
   article: ArticleView | null;
@@ -39,6 +40,7 @@ export function DeepDive({ article }: DeepDiveProps) {
             pillar={article.pillar}
             seed={article.id}
             src={article.heroImageUrl}
+            focal={heroFocalProps(article)}
             variant={4}
             height={380}
             label="DATA · ASEAN CAPEX MAP"

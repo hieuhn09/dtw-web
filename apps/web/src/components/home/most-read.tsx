@@ -7,6 +7,7 @@ import { ExclusiveChip } from "@/components/exclusive-chip";
 import { SpotlightCard, GridBackdrop } from "@/components/effects";
 import type { ArticleView } from "@/lib/article-view";
 import { useT } from "@/lib/i18n";
+import { heroFocalProps } from "@/lib/focal";
 
 /**
  * Homepage "Most Read" band — the dark spotlight banner that used to be
@@ -106,6 +107,7 @@ export function MostRead({ articles }: MostReadProps) {
                 pillar={a.pillar}
                 seed={a.id}
                 src={a.heroImageUrl}
+                focal={heroFocalProps(a)}
                 variant={(i + 1) % 6}
                 height={150}
                 style={{ marginBottom: 12 }}

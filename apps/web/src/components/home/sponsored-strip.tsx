@@ -4,6 +4,7 @@ import Link from "next/link";
 import { BrandMark, CoverArt } from "@/components/cover-art";
 import { ExclusiveChip } from "@/components/exclusive-chip";
 import type { ArticleView } from "@/lib/article-view";
+import { heroFocalProps } from "@/lib/focal";
 
 export interface SponsoredStripProps {
   article: ArticleView | null;
@@ -84,6 +85,7 @@ export function SponsoredStrip({ article: s }: SponsoredStripProps) {
               pillar="products"
               seed={s.id}
               src={s.heroImageUrl}
+              focal={heroFocalProps(s)}
               variant={5}
               height={140}
               label={s.sponsor?.toUpperCase()}

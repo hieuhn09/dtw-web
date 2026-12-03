@@ -14,6 +14,7 @@ import { ARTICLES_PAGE_SIZE, type PillarId } from "@/lib/data";
 import { localizedPillarLabel, useLang, useT } from "@/lib/i18n";
 import { loadArticlesAfter } from "@/app/(reader)/[pillar]/load-more-action";
 import { cardByline } from "@/lib/single-home-pillars";
+import { heroFocalProps } from "@/lib/focal";
 
 export interface PillarContentProps {
   /** Pillar slug from the CMS (not constrained to the 6 known ids). Also the
@@ -197,6 +198,7 @@ export function PillarContent({
               pillar={featured.pillar}
               seed={featured.id}
               src={featured.heroImageUrl}
+              focal={heroFocalProps(featured)}
               variant={5}
               height={440}
               label="FEATURED"
@@ -253,6 +255,7 @@ export function PillarContent({
                 pillar={a.pillar}
                 seed={a.id}
                 src={a.heroImageUrl}
+                focal={heroFocalProps(a)}
                 variant={(i + 2) % 6}
                 height={210}
                 style={{ marginBottom: 14 }}

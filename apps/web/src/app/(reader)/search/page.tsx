@@ -12,6 +12,7 @@ import type { ArticleView } from "@/lib/article-view";
 import { fmtDateL, localizedPillarLabel, useLang, useT } from "@/lib/i18n";
 import { runSearch } from "./search-action";
 import { cardByline } from "@/lib/single-home-pillars";
+import { heroFocalProps } from "@/lib/focal";
 
 const SUGGESTED = [
   "sovereign AI",
@@ -242,6 +243,7 @@ function SearchInner() {
                     pillar={a.pillar}
                     seed={a.id}
                     src={a.heroImageUrl}
+                    focal={heroFocalProps(a)}
                     variant={a.id.charCodeAt(0) % 6}
                     height={110}
                   />

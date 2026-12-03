@@ -15,6 +15,7 @@ import { BRIEF_CONTENT_TYPE } from "@/lib/brief";
 import { isBookmarked, recordView, toggleBookmark } from "@/lib/account-actions";
 import { claimViewCount } from "@/lib/article-views";
 import { canOptimizeImage } from "@/lib/image-hosts";
+import { focalObjectPosition, parseBoxRatio } from "@/lib/focal";
 import { creditLabel } from "@/lib/credit";
 import { recordArticleView } from "@/lib/view-actions";
 import type { ArticleBodyState, ArticleView } from "@/lib/article-view";
@@ -67,6 +68,17 @@ export function ArticleContent({ article, body, related }: ArticleContentProps) 
   const { lang } = useLang();
   const { articlesRead, incrementRead, user, openAuth, paywallThreshold } = useShell();
   const [saved, setSaved] = useState(false);
+  // Hero photo is a 16:9 cover crop: keep the editor's focal point in view.
+  // Undefined (no/50-50/invalid focal) leaves the markup unchanged.
+  const heroObjectPosition = article.heroImageFocal
+    ? focalObjectPosition({
+        fx: article.heroImageFocal.x,
+        fy: article.heroImageFocal.y,
+        imgW: article.heroImageWidth,
+        imgH: article.heroImageHeight,
+        boxRatio: parseBoxRatio("16 / 9"),
+      })
+    : undefined;
 
   // The AM/PM brief is the free daily digest — the thing a reader is meant to
   // form a habit around. Metering it, or worse blocking it behind the sign-in
@@ -258,7 +270,7 @@ export function ArticleContent({ article, body, related }: ArticleContentProps) 
                 // link in Next 15.4.11 — see the note in cover-art.tsx.
                 fetchPriority="high"
                 sizes={HERO_IMAGE_SIZES}
-                style={{ objectFit: "cover" }}
+                style={heroObjectPosition ? { objectFit: "cover", objectPosition: heroObjectPosition } : { objectFit: "cover" }}
               />
             </div>
           ) : (
@@ -275,6 +287,7 @@ export function ArticleContent({ article, body, related }: ArticleContentProps) 
                 objectFit: "cover",
                 borderRadius: 8,
                 display: "block",
+                ...(heroObjectPosition ? { objectPosition: heroObjectPosition } : {}),
               }}
             />
           )

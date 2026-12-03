@@ -8,6 +8,7 @@ import { SponsoredKicker } from "@/components/sponsored-kicker";
 import type { ArticleView } from "@/lib/article-view";
 import { localizedPillarLabel, useLang, useT } from "@/lib/i18n";
 import { cardByline } from "@/lib/single-home-pillars";
+import { heroFocalProps } from "@/lib/focal";
 
 export interface RelatedRowProps {
   articles: ReadonlyArray<ArticleView>;
@@ -55,6 +56,7 @@ export function RelatedRow({ articles }: RelatedRowProps) {
                 pillar={a.pillar}
                 seed={a.id}
                 src={a.heroImageUrl}
+                focal={heroFocalProps(a)}
                 variant={hashStr(a.id) % 6}
                 height={160}
                 style={{ marginBottom: 12 }}

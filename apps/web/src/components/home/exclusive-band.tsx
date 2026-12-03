@@ -9,6 +9,7 @@ import type { ArticleView } from "@/lib/article-view";
 import { EXCLUSIVE_PATH } from "@/lib/exclusive";
 import { localizedPillarLabel, useLang, useT } from "@/lib/i18n";
 import { cardByline } from "@/lib/single-home-pillars";
+import { heroFocalProps } from "@/lib/focal";
 
 export interface ExclusiveBandProps {
   /** Up to 3 flagged stories, already de-duplicated against the hero lead. */
@@ -54,6 +55,7 @@ export function ExclusiveBand({ articles }: ExclusiveBandProps) {
                 pillar={a.pillar}
                 seed={a.id}
                 src={a.heroImageUrl}
+                focal={heroFocalProps(a)}
                 variant={(i + 1) % 6}
                 height={200}
                 style={{ marginBottom: 14 }}

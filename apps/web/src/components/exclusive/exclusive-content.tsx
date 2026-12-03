@@ -10,6 +10,7 @@ import type { ArticleView } from "@/lib/article-view";
 import { EXCLUSIVE_DEFINITION_HREF, EXCLUSIVE_FEED_PATH, exclusivePagePath } from "@/lib/exclusive";
 import { localizedPillarLabel, useLang, useT } from "@/lib/i18n";
 import { cardByline } from "@/lib/single-home-pillars";
+import { heroFocalProps } from "@/lib/focal";
 
 export interface ExclusiveContentProps {
   articles: ReadonlyArray<ArticleView>;
@@ -130,6 +131,7 @@ export function ExclusiveContent({ articles, page, hasNextPage }: ExclusiveConte
                   pillar={a.pillar}
                   seed={a.id}
                   src={a.heroImageUrl}
+                  focal={heroFocalProps(a)}
                   variant={(i + 2) % 6}
                   height={210}
                   style={{ marginBottom: 14 }}

@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import { canOptimizeImage } from "@/lib/image-hosts";
+import { focalObjectPosition, type FocalProps } from "@/lib/focal";
 import type { PillarId } from "@/lib/data";
 
 // ============================================================================
@@ -81,6 +82,12 @@ export interface CoverArtProps {
    *  false; unused at every call site unless a measured above-the-fold gap
    *  requires it. */
   eager?: boolean;
+  /** Editor-set focal point of the photo (see lib/focal). Only used when a real
+   *  `src` is shown; missing, invalid or 50/50 leaves the markup untouched. */
+  focal?: FocalProps | null;
+  /** Frame width / height when the call site knows it. Unknown (the usual case:
+   *  the parent decides the width) falls back to the Payload focal %. */
+  boxRatio?: number | null;
 }
 
 export function CoverArt({
@@ -94,8 +101,19 @@ export function CoverArt({
   priority,
   sizes,
   eager = false,
+  focal,
+  boxRatio,
 }: CoverArtProps) {
   if (src) {
+    const objectPosition = focal
+      ? focalObjectPosition({
+          fx: focal.x,
+          fy: focal.y,
+          imgW: focal.imgWidth,
+          imgH: focal.imgHeight,
+          boxRatio,
+        })
+      : undefined;
     // Optimization is OPT-IN via `sizes`, and deliberately so: CoverArt also
     // renders 110px-wide thumbnails, so a default `sizes` of `100vw` would make
     // those fetch LARGER images than the plain <img> does today. Only call sites
@@ -118,7 +136,7 @@ export function CoverArt({
             // what puts fetchPriority="high" on both the preload link and the
             // <img>. Do not drop it on the assumption `priority` covers it.
             fetchPriority={priority ? "high" : undefined}
-            style={{ objectFit: "cover" }}
+            style={objectPosition ? { objectFit: "cover", objectPosition } : { objectFit: "cover" }}
           />
         </div>
       );
@@ -136,7 +154,13 @@ export function CoverArt({
           loading={priority || eager ? undefined : "lazy"}
           decoding={priority ? undefined : "async"}
           fetchPriority={priority ? "high" : eager ? "low" : undefined}
-          style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            display: "block",
+            ...(objectPosition ? { objectPosition } : {}),
+          }}
         />
       </div>
     );
