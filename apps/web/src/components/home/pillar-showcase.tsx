@@ -12,6 +12,7 @@ import { type NavPillar, type PillarId } from "@/lib/data";
 import type { ArticleView } from "@/lib/article-view";
 import { useLang, useT } from "@/lib/i18n";
 import { cardByline } from "@/lib/single-home-pillars";
+import { heroFocalProps } from "@/lib/focal";
 
 export interface PillarShowcaseProps {
   /** CMS pillars, ordered by `order`. Drives which bands show and their order. */
@@ -98,6 +99,7 @@ export function PillarShowcase({ pillars, byPillar }: PillarShowcaseProps) {
                         pillar={a.pillar}
                         seed={a.id}
                         src={a.heroImageUrl}
+                        focal={heroFocalProps(a)}
                         variant={(i + 2) % 6}
                         height={120}
                         style={{ marginBottom: 10 }}
@@ -136,7 +138,7 @@ export function PillarShowcase({ pillars, byPillar }: PillarShowcaseProps) {
                         </div>
                       </div>
                       {i !== 0 && (
-                        <CoverArt pillar={a.pillar} seed={a.id} src={a.heroImageUrl} variant={(i + 3) % 6} height={48} />
+                        <CoverArt pillar={a.pillar} seed={a.id} src={a.heroImageUrl} focal={heroFocalProps(a)} variant={(i + 3) % 6} height={48} />
                       )}
                     </div>
                   </article>

@@ -9,6 +9,7 @@
  */
 
 import { stripCreditLabel } from "./credit";
+import { focalPercent } from "./focal";
 import type { PillarId } from "./data";
 import { DISTRIBUTED_AUTHOR, isDistributedPillar, toPillarId } from "./single-home-pillars";
 import type { Article } from "../payload/payload-types";
@@ -80,6 +81,14 @@ export interface ArticleView {
    *  own hero, og:image and JSON-LD, and the few full-bleed lead images on home
    *  and pillar fronts. Everything else must use `heroImageUrl`. */
   heroImageFullUrl: string | null;
+  /** Editor-set focal point of the hero Media (percent 0-100), or null when
+   *  missing/invalid or the article has no real hero. 50/50 is kept; the pure
+   *  `focalObjectPosition` treats it as inert. */
+  heroImageFocal?: { x: number; y: number } | null;
+  /** Intrinsic size of the ORIGINAL hero Media (derivatives keep its aspect
+   *  ratio), for focal framing. Null when there is no real hero. */
+  heroImageWidth?: number | null;
+  heroImageHeight?: number | null;
   heroImageAlt: string | null;
   /** Editor-written visible caption (Media.caption). Distinct from
    *  `heroImageAlt`, which is screen-reader text and must never be printed as
@@ -172,7 +181,18 @@ export function toArticleView(a: Article & { exclusive?: boolean | null }): Arti
     credit?: string | null;
     filesize?: number | null;
     sizes?: MediaSizes;
+    focalX?: unknown;
+    focalY?: unknown;
+    width?: unknown;
+    height?: unknown;
   }>(a.heroImage);
+  const heroImageUrl = mediaSizeUrl(hero, ["card", "hero"]);
+  // Focal framing only applies to a real, rendered hero.
+  const realHero = heroImageUrl ? hero : null;
+  const focalX = focalPercent(realHero?.focalX);
+  const focalY = focalPercent(realHero?.focalY);
+  const intrinsic = (v: unknown): number | null =>
+    typeof v === "number" && Number.isFinite(v) && v > 0 ? v : null;
 
   // Pressroom items are distributed releases: never show a staff byline,
   // whichever author the editor picked in the CMS.
@@ -204,8 +224,11 @@ export function toArticleView(a: Article & { exclusive?: boolean | null }): Arti
     exclusive: Boolean(a.exclusive),
     affiliate: Boolean(a.affiliate),
     image: a.imageLabel ? { label: a.imageLabel } : undefined,
-    heroImageUrl: mediaSizeUrl(hero, ["card", "hero"]),
+    heroImageUrl,
     heroImageFullUrl: mediaSizeUrl(hero, ["hero"]),
+    heroImageFocal: focalX !== null && focalY !== null ? { x: focalX, y: focalY } : null,
+    heroImageWidth: realHero ? intrinsic(realHero.width) : null,
+    heroImageHeight: realHero ? intrinsic(realHero.height) : null,
     heroImageAlt: hero?.alt ?? null,
     heroImageCaption: typeof hero?.caption === "string" ? hero.caption.trim() || null : null,
     heroImageCredit: (hero?.credit ? stripCreditLabel(hero.credit) : "") || null,
