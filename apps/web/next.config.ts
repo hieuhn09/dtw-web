@@ -50,6 +50,9 @@ const config: NextConfig = {
       // below).
       { source: "/feed", destination: "/rss.xml", permanent: true },
       { source: "/rss", destination: "/rss.xml", permanent: true },
+      // The Privacy Policy lives at /legal/privacy on every APCG title (brief 21/12/2026); catch the common guesses so they never 404.
+      { source: "/privacy", destination: "/legal/privacy", permanent: true },
+      { source: "/privacy-policy", destination: "/legal/privacy", permanent: true },
       // NOTE: the pre-relaunch `/computing/...` tree (WordPress, ~225 distinct
       // URLs per the GSC export) used to redirect here to /products. That was
       // removed 2026-08-06: mass-redirecting a whole unrelated tree to one
