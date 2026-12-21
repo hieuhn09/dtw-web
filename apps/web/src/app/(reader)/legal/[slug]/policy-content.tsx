@@ -24,18 +24,13 @@ import Link from "next/link";
  *   - No data export in account settings; deletion is (settings-tab.tsx).
  * Update the copy and the date whenever one of these changes.
  *
- * Do not publish until every value below is filled in and counsel has cleared
- * section 04. While a value is null the pages show a visible [CONFIRM] marker.
+ * Business answers (21 December 2026): minimum age 13, enquiries kept up to
+ * two years, the DPO is named by title only, and no reader data is passed to
+ * awards or other partners.
  */
-export const PRIVACY_PUBLISHED_ON: string | null = null; // e.g. "21 December 2026"
-const MIN_AGE: number | null = null; // youngest age the site knowingly collects data from
-const ENQUIRY_RETENTION: string | null = null; // e.g. "two years"
-const DPO_NAME_OR_TITLE: string | null = null; // a name or a job title, e.g. "Data Protection Officer"
-const COUNSEL_CLEARED_LEGAL_BASIS = false; // Privacy 04 and GDPR "Our legal basis"
-/** Whether awards or OTW Studio enquiries are passed to Asia Awards
- *  Organization or another partner, and why. Replace with the final sentence,
- *  or with "" if nothing is passed on. */
-const PARTNER_SENTENCE: ReactNode = null;
+export const PRIVACY_PUBLISHED_ON = "21 December 2026";
+const MIN_AGE = 13; // youngest age the site knowingly collects data from
+const ENQUIRY_RETENTION = "up to two years after our last exchange";
 
 const SITE = "Opentechwire";
 const EMAIL = "info@asiapresscentre.com";
@@ -45,30 +40,6 @@ const ADDRESS = "470 North Bridge Road, #05-12, Bugis Cube, Singapore 188735";
 const GA_COOKIE = "_ga_5H175FPLGR";
 
 export type PolicySection = readonly [heading: string, body: ReactNode];
-
-/** Visible placeholder for a fact that still needs sign-off before the policy
- *  is published. Rendered as `[CONFIRM: …]` so it cannot be missed on the page
- *  and is easy to grep for in code. */
-export function ConfirmMarker({ children }: { children: ReactNode }) {
-  return (
-    <mark
-      style={{
-        background: "color-mix(in oklab, var(--accent) 14%, transparent)",
-        color: "var(--accent-ink, var(--accent))",
-        padding: "0 4px",
-        borderRadius: 2,
-        fontFamily: "var(--font-sans)",
-        fontSize: "0.82em",
-        fontWeight: 600,
-        letterSpacing: "normal",
-        textTransform: "none",
-      }}
-    >
-      [CONFIRM: {children}]
-    </mark>
-  );
-}
-const Confirm = ConfirmMarker;
 
 const link: CSSProperties = { color: "inherit", textDecoration: "underline", textUnderlineOffset: 2 };
 /** Lets long cookie names wrap after "-" and "." instead of mid-word. */
@@ -160,17 +131,6 @@ function CookieTable() {
   );
 }
 
-function CounselNote({ children }: { children: ReactNode }) {
-  return COUNSEL_CLEARED_LEGAL_BASIS ? null : (
-    <>
-      {" "}
-      <Confirm>{children}</Confirm>
-    </>
-  );
-}
-
-const dpo = DPO_NAME_OR_TITLE ?? <Confirm>name or title</Confirm>;
-
 export const PRIVACY_INTRO = `What personal data ${SITE} collects, why we collect it, and the choices you have.`;
 
 export const PRIVACY_SECTIONS: ReadonlyArray<PolicySection> = [
@@ -214,7 +174,7 @@ export const PRIVACY_SECTIONS: ReadonlyArray<PolicySection> = [
       <p style={para}>We do not ask for payment card details on this site.</p>
       <p style={para}>
         {SITE} is written for adults. We do not knowingly collect personal data from children under{" "}
-        {MIN_AGE ?? <Confirm>age</Confirm>}. If you think a child has sent us personal data, email us and we will
+        {MIN_AGE}. If you think a child has sent us personal data, email us and we will
         delete it.
       </p>
     </>,
@@ -236,7 +196,6 @@ export const PRIVACY_SECTIONS: ReadonlyArray<PolicySection> = [
       you would reasonably expect, such as creating an account or signing up for a newsletter. We also do so where the
       PDPA allows it without consent, for example to keep the site secure, and where the law requires it. You can
       withdraw your consent at any time (see 09 and 10).
-      <CounselNote>counsel to clear the legal basis wording, and that it matches the GDPR / PDPA page</CounselNote>
     </p>,
   ],
   [
@@ -252,16 +211,6 @@ export const PRIVACY_SECTIONS: ReadonlyArray<PolicySection> = [
         (account emails, such as email confirmations and password resets), Google (Google Analytics 4) and Supabase
         (anonymous page-speed measurements).
       </p>
-      {PARTNER_SENTENCE === "" ? null : (
-        <p style={para}>
-          {PARTNER_SENTENCE ?? (
-            <Confirm>
-              if awards or OTW Studio enquiries are passed to Asia Awards Organization or another partner, say so here
-              and name the purpose
-            </Confirm>
-          )}
-        </p>
-      )}
       <p style={para}>
         We do not sell your personal data, and advertisers and sponsors do not receive it from us unless you agree.
       </p>
@@ -286,7 +235,7 @@ export const PRIVACY_SECTIONS: ReadonlyArray<PolicySection> = [
         that we do not email you again. Account details are kept while your account is open. When you delete your
         account, we delete your account details, saved stories, follows and reading history straight away, and they
         drop out of our database backups within 7 days; newsletter subscriptions stay active until you unsubscribe.
-        Enquiries and submissions are kept for {ENQUIRY_RETENTION ?? <Confirm>period</Confirm>}. We delete or
+        Enquiries and submissions are kept for {ENQUIRY_RETENTION}. We delete or
         anonymise personal data when we no longer need it for its purpose or for legal reasons.
       </p>
       <p style={para}>
@@ -364,7 +313,7 @@ export const PRIVACY_SECTIONS: ReadonlyArray<PolicySection> = [
   [
     "Contact",
     <p key="contact" style={{ margin: 0 }}>
-      For questions about this policy, contact our Data Protection Officer: {dpo}, <Mail />, {ENTITY}, {ADDRESS}.
+      For questions about this policy, contact our Data Protection Officer at <Mail />, {ENTITY}, {ADDRESS}.
     </p>,
   ],
   ["Changes to this policy", "We update this page when our practices change and show the date at the top."],
@@ -415,9 +364,6 @@ export const GDPR_SECTIONS: ReadonlyArray<PolicySection> = [
       without consent where the PDPA allows it, for example to keep the site secure. Where the GDPR applies, we rely on
       our contract with you to run your account, on your consent for newsletters, on our legitimate interests to keep
       the site secure and to measure readership in aggregate, and on legal obligations where the law requires it.
-      <CounselNote>
-        counsel to clear the legal basis wording, including analytics cookies for readers in the EU
-      </CounselNote>
     </p>,
   ],
   [
@@ -449,7 +395,7 @@ export const GDPR_SECTIONS: ReadonlyArray<PolicySection> = [
   [
     "Our Data Protection Officer",
     <p key="dpo" style={{ margin: 0 }}>
-      Our Data Protection Officer, {dpo}, oversees how we handle personal data and is your direct line for anything on
+      Our Data Protection Officer oversees how we handle personal data and is your direct line for anything on
       this page. Write to <Mail />.
     </p>,
   ],

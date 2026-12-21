@@ -9,7 +9,6 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useT } from "@/lib/i18n";
 import {
-  ConfirmMarker,
   COOKIES_INTRO,
   COOKIES_SECTIONS,
   GDPR_INTRO,
@@ -48,7 +47,7 @@ export default function LegalPage() {
   const policyUpdated = (
     <>
       {t("Last updated", "Cập nhật lần cuối", "Diperbarui")} ·{" "}
-      {PRIVACY_PUBLISHED_ON ?? <ConfirmMarker>publication date</ConfirmMarker>}
+      {PRIVACY_PUBLISHED_ON}
     </>
   );
   const englishOnlyNote = t(
