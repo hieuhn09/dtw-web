@@ -25,6 +25,28 @@ const SCROLL_IGNORE_MS = 500;
 const DWELL_MS = 15_000;
 type Trigger = "input" | "scroll" | "dwell" | "session";
 
+/**
+ * Switch off Google signals and ad personalisation for this GA4 property. The
+ * Privacy Policy (/legal/privacy, section 02) promises both are off, so it is
+ * enforced here instead of being left to the GA admin console.
+ *
+ * `set` commands must reach the dataLayer before `config`. This runs before
+ * <GoogleAnalytics> mounts, so before its inline `js` + `config` snippet, which
+ * keeps an existing dataLayer; gtag.js then replays the queue in order. gtag.js
+ * reads only `arguments` objects from the dataLayer (never arrays), hence the
+ * function form. Pushing twice (StrictMode) is harmless.
+ */
+function queueNoAdFeatures(): void {
+  const w = window as Window & { dataLayer?: unknown[] };
+  const dataLayer = (w.dataLayer = w.dataLayer || []);
+  const gtag: (...args: unknown[]) => void = function () {
+    // eslint-disable-next-line prefer-rest-params
+    dataLayer.push(arguments);
+  };
+  gtag("set", "allow_google_signals", false);
+  gtag("set", "allow_ad_personalization_signals", false);
+}
+
 async function fullVersionListLength(uaData: UaData | undefined): Promise<number | null> {
   if (!uaData || typeof uaData.getHighEntropyValues !== "function") return null;
   try {
@@ -87,6 +109,12 @@ export function AnalyticsGate({ gaId }: { gaId: string }) {
     let cancelled = false;
     const timers = new Set<ReturnType<typeof setTimeout>>();
     let removeListeners = () => {};
+
+    try {
+      queueNoAdFeatures();
+    } catch {
+      // Analytics must never break the page.
+    }
 
     const waitForGtag = (send: (gtag: Gtag) => void) => {
       const started = Date.now();
