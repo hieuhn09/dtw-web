@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useTransition } from "react";
 import type { FormEvent } from "react";
+import Link from "next/link";
 import { Button } from "@dtw/ui";
 import { GridBackdrop } from "@/components/effects";
 import { useT } from "@/lib/i18n";
@@ -118,10 +119,13 @@ export function NewsletterCta() {
             }}
           >
             {t(
-              "AM Brief, PM Brief, AI Weekly, Asia Funding, Dev Digest, Products & Deals. Unsubscribe with one click. Your address is used only to send the newsletters you choose. See the Privacy Policy.",
-              "AM Brief, PM Brief, AI Weekly, Asia Funding, Dev Digest, Products & Deals. Hủy chỉ bằng một cú nhấp. Địa chỉ của bạn chỉ dùng để gửi các bản tin bạn chọn. Xem Chính sách quyền riêng tư.",
-              "AM Brief, PM Brief, AI Weekly, Asia Funding, Dev Digest, Products & Deals. Berhenti dengan satu klik. Alamat Anda hanya dipakai untuk mengirim newsletter yang Anda pilih. Lihat Kebijakan Privasi."
-            )}
+              "AM Brief, PM Brief, AI Weekly, Asia Funding, Dev Digest, Products & Deals. Unsubscribe with one click. Your address is used only to send the newsletters you choose.",
+              "AM Brief, PM Brief, AI Weekly, Asia Funding, Dev Digest, Products & Deals. Hủy chỉ bằng một cú nhấp. Địa chỉ của bạn chỉ dùng để gửi các bản tin bạn chọn.",
+              "AM Brief, PM Brief, AI Weekly, Asia Funding, Dev Digest, Products & Deals. Berhenti dengan satu klik. Alamat Anda hanya dipakai untuk mengirim newsletter yang Anda pilih."
+            )}{" "}
+            <Link href="/legal/privacy" style={{ color: "inherit", textDecoration: "underline" }}>
+              {t("See the Privacy Policy.", "Xem Chính sách quyền riêng tư.", "Lihat Kebijakan Privasi.")}
+            </Link>
           </p>
         </div>
 
